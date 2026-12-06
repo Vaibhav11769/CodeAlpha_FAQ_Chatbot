@@ -1,0 +1,122 @@
+[
+  {
+    "id": "membership",
+    "question": "How do I get a library card?",
+    "answer": "Bring a photo ID and proof of address to the front desk. A staff member will register you and issue a free card.",
+    "aliases": [
+      "sign up as a member",
+      "join the library",
+      "apply for my first membership card"
+    ]
+  },
+  {
+    "id": "hours",
+    "question": "When is the library open?",
+    "answer": "The library opens Monday through Saturday, 9 am to 6 pm. It closes on Sundays.",
+    "aliases": [
+      "opening times on weekdays",
+      "sunday opening hours",
+      "what time do you close today"
+    ]
+  },
+  {
+    "id": "borrow",
+    "question": "How long can I borrow a book?",
+    "answer": "The standard loan is 21 days. Your receipt and library account show the exact due date.",
+    "aliases": [
+      "loan period for books",
+      "when are borrowed books due",
+      "how many days can I keep a book"
+    ]
+  },
+  {
+    "id": "limit",
+    "question": "How many books can I check out?",
+    "answer": "You can have up to six books checked out at a time.",
+    "aliases": [
+      "maximum number of items to borrow",
+      "borrowing limit",
+      "can I take out six books at once"
+    ]
+  },
+  {
+    "id": "renew",
+    "question": "Can I renew a borrowed book?",
+    "answer": "Renew a book once for another 21 days in your account or at the front desk. A reservation from another reader blocks renewal.",
+    "aliases": [
+      "extend my loan",
+      "keep my book longer",
+      "renewal for a checked out book"
+    ]
+  },
+  {
+    "id": "reserve",
+    "question": "How do I reserve a book?",
+    "answer": "Find the title in the catalogue, choose Place hold, and sign in. We email you when it is ready. You have three open days to collect it.",
+    "aliases": [
+      "put a hold on a title",
+      "book reservation and pickup",
+      "place a request for an unavailable book"
+    ]
+  },
+  {
+    "id": "return",
+    "question": "Where can I return books?",
+    "answer": "Use the front desk during opening hours or the outdoor return box by the main entrance at any time.",
+    "aliases": [
+      "drop off borrowed books",
+      "after hours book drop",
+      "where is the return box"
+    ]
+  },
+  {
+    "id": "late",
+    "question": "Is there a fine for overdue books?",
+    "answer": "There are no daily late fees. Borrowing pauses when an item is more than seven days overdue and resumes when it is returned.",
+    "aliases": [
+      "late fees for overdue items",
+      "penalty for missing the due date",
+      "do I pay if my book is late"
+    ]
+  },
+  {
+    "id": "lost",
+    "question": "What if I lose my library card?",
+    "answer": "Ask the front desk to freeze the lost card. Bring a photo ID for a free replacement.",
+    "aliases": [
+      "replace my missing card",
+      "stolen membership card",
+      "lost my membership"
+    ]
+  },
+  {
+    "id": "wifi",
+    "question": "Is Wi-Fi available?",
+    "answer": "Select Library Guest in your Wi-Fi settings and accept the welcome page. The guest network is free during opening hours.",
+    "aliases": [
+      "wireless internet access",
+      "connect to the wifi network",
+      "guest wifi password"
+    ]
+  },
+  {
+    "id": "printing",
+    "question": "Can I print documents?",
+    "answer": "Use a public computer and select Desk Printer. Black-and-white printing costs 10 cents per page. Pay at the front desk.",
+    "aliases": [
+      "printer cost per page",
+      "printing prices",
+      "make a paper copy of my document"
+    ]
+  },
+  {
+    "id": "room",
+    "question": "How can I book a study room?",
+    "answer": "Reserve a study room at the front desk with your card. Each booking lasts up to two hours.",
+    "aliases": [
+      "reserve a quiet room",
+      "study space booking",
+      "reserve a meeting room for two hours"
+    ]
+  }
+]

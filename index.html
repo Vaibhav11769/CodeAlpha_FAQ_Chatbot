@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library help desk</title><style>
+:root{font-family:"Segoe UI",system-ui,sans-serif;color:#182d2e;background:#f5f5ef;font-size:16px}*{box-sizing:border-box}body{margin:0}main{max-width:930px;margin:8vh auto;padding:0 24px}h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.6rem,6vw,4.3rem);line-height:1.05;margin:0 0 26px;letter-spacing:-.045em}label{font-weight:650}button,select,input,textarea{font:inherit}button,select,input{border:1px solid #9cafaa;border-radius:6px;padding:10px 14px}button{cursor:pointer;background:#fff;color:#153c37}button.primary{background:#15594e;color:white;border-color:#15594e;font-weight:650}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:3px solid #d99036;outline-offset:3px}header{border-bottom:1px solid #b7c6bd;margin-bottom:22px}small,.muted{color:#465b55}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.card{background:white;border:1px solid #c1ccc5;border-radius:12px;padding:20px}p{line-height:1.55}.error{color:#9d3217}textarea{resize:vertical}button:hover:enabled{filter:brightness(.94)}@media(max-width:600px){main{margin:32px auto;padding:0 16px}}
+
+main{max-width:760px}.chat{display:flex;flex-direction:column;gap:15px;max-height:52vh;overflow:auto;padding:4px 6px 15px 0}
+.message{background:#fff;border:1px solid #c4d0c6;border-radius:10px;padding:13px 17px;align-self:flex-start;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.message.user{background:#dceee5;align-self:flex-end}.message strong{display:block;font-size:.78rem;color:#465c54;margin-bottom:3px}
+form{border-top:1px solid #b7c6bd;padding-top:20px;margin-top:15px}form label{display:block;margin-bottom:9px}input{flex:1;min-width:150px}
+#prompts{margin:10px 0}.muted{font-size:.9rem}
+</style></head><body><main><header><h1>Library help desk</h1><p class="muted">A demo library assistant for borrowing, membership and visitor services.</p></header>
+<section id="chat" class="chat" role="log" aria-label="Conversation" aria-live="polite"></section>
+<div id="prompts" class="row"></div><form id="form"><label for="question">Your question</label><div class="row">
+<input id="question" placeholder="Can I renew a book?" maxlength="500" required autocomplete="off"><button id="send" class="primary">Ask</button></div></form>
+</main><script>
+const chat=document.getElementById("chat"), prompts=document.getElementById("prompts"), field=document.getElementById("question");
+function message(text,user=false){
+ const item=document.createElement("div"),who=document.createElement("strong");
+ item.className=user?"message user":"message"; who.textContent=user?"You":"Library desk";
+ item.append(who,document.createTextNode(text));chat.append(item);chat.scrollTop=chat.scrollHeight;
+}
+function suggestions(list){
+ prompts.replaceChildren(); for(const text of list){const b=document.createElement("button");b.type="button";b.textContent=text;
+ b.onclick=()=>{field.value=text;document.getElementById("form").requestSubmit()};prompts.append(b);}
+}
+message("What would you like to know about the library?");
+suggestions(["How do I get a library card?","When is the library open?","Can I print documents?"]);
+document.getElementById("form").onsubmit=async event=>{
+ event.preventDefault(); const question=field.value.trim();if(!question)return;
+ message(question,true);field.value="";field.disabled=true;document.getElementById("send").disabled=true;suggestions([]);
+ try{const res=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question})});
+ const data=await res.json();if(!res.ok)throw Error(data.error);message(data.answer);suggestions(data.suggestions||[])}
+ catch(error){message("Unable to answer. "+error.message)}
+ finally{field.disabled=false;document.getElementById("send").disabled=false;field.focus()}
+};
+</script></body></html>
